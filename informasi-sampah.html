@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<!-- design-read: HIHU Green Life is an environmental education web app for Indonesian households who want to sort and reduce their waste, built as a calm field-guide workspace: paper-toned surfaces, fine moss outlines, editorial serif numerals; dials ENERGY 2 / RHYTHM 2 / MOTION 1; color: paper and deep moss for structure, one ochre accent reserved for the primary action and the waste-composition mark; type: Fraunces for headings and figures (field-guide voice), Plus Jakarta Sans for interface text; layout: fixed sidebar on desktop with an asymmetric menu grid where the calculator is the largest entry, bottom bar on mobile; accent: ochre on "Hitung sampah harian" and on the plastic segment of the sample chart; motif: Fraunces figures paired with a small unit label and thin moss rules under section headings -->
+<html lang="id"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informasi Sampah</title>
+<meta name="description" content="Kenali jenis sampah rumah tangga: organik, anorganik, dan B3, lengkap dengan ciri, cara memilah, dan dampaknya bila salah kelola.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  window.tailwind = window.tailwind || {};
+  window.tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#152219',
+          paper: '#F6F3EA',
+          card: '#FFFDF7',
+          moss: {
+            50: '#EAF1EB',
+            100: '#D6E3D8',
+            200: '#B9CFBE',
+            300: '#8FB39A',
+            500: '#3E7A5A',
+            600: '#2F6247',
+            700: '#234B37',
+            900: '#12291C'
+          },
+          ochre: {
+            300: '#EDBB6A',
+            400: '#E0A33E',
+            500: '#C9861F',
+            600: '#A66A12',
+            700: '#8A5A10'
+          },
+          teal: {
+            50: '#E6F1EF',
+            100: '#CFE4E0',
+            200: '#A9CFC9',
+            300: '#7FB6AE',
+            500: '#2F7F76',
+            600: '#256860',
+            700: '#1C4F49'
+          },
+          clay: {
+            50: '#FBEDE6',
+            100: '#F5D9CB',
+            200: '#EBBFA8',
+            300: '#E0A98C',
+            500: '#C0663C',
+            600: '#A2512D',
+            700: '#7E3E22'
+          }
+        },
+        fontFamily: {
+          display: ['Fraunces', 'Georgia', 'serif'],
+          sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  img { max-width: 100%; }
+  .min-w-0 { min-width: 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+
+  <!-- Top bar (mobile) -->
+  <header class="sticky top-0 z-20 border-b border-moss-500 bg-card px-5 py-3.5 lg:hidden">
+    <a href="index.html" class="inline-flex items-baseline gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+      <span class="font-display text-xl font-semibold tracking-tight">HIHU</span>
+      <span class="text-sm font-medium text-moss-700">Green Life</span>
+    </a>
+  </header>
+
+  <!-- Sidebar (desktop) -->
+  <aside class="fixed inset-y-0 left-0 hidden w-64 flex-col border-r border-moss-500 bg-card px-5 py-7 lg:flex">
+    <a href="index.html" class="inline-flex flex-col gap-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+      <span class="font-display text-2xl font-semibold leading-none tracking-tight">HIHU</span>
+      <span class="text-sm font-medium text-moss-700">Green Life</span>
+    </a>
+
+    <nav aria-label="Navigasi utama" class="mt-8 flex flex-col gap-1.5">
+      <a href="index.html" class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium text-ink/85 transition-colors hover:bg-moss-50 hover:text-moss-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V20h13V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg>
+        Beranda
+      </a>
+      <a href="informasi-sampah.html" aria-current="page" class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl bg-moss-600 px-3 py-2.5 text-[15px] font-semibold text-white transition-colors hover:bg-moss-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M9.5 7V4.5h5V7"></path><path d="M6.5 7l1 13h9l1-13"></path><path d="M10.5 11v5.5M13.5 11v5.5"></path></svg>
+        Informasi Sampah
+      </a>
+      <a href="tips-daur-ulang.html" class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium text-ink/85 transition-colors hover:bg-moss-50 hover:text-moss-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6"></path><path d="M20 12a8 8 0 0 1-13.7 5.6"></path><path d="M17.5 3v4h-4"></path><path d="M6.5 21v-4h4"></path></svg>
+        Tips Daur Ulang
+      </a>
+      <a href="kalkulator-sampah.html" class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium text-ink/85 transition-colors hover:bg-moss-50 hover:text-moss-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"></rect><path d="M8 7.5h8"></path><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"></path></svg>
+        Kalkulator Sampah
+      </a>
+      <a href="edukasi-lingkungan.html" class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium text-ink/85 transition-colors hover:bg-moss-50 hover:text-moss-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"></path><path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5"></path></svg>
+        Edukasi Lingkungan
+      </a>
+      <a href="tantangan-hijau.html" class="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium text-ink/85 transition-colors hover:bg-moss-50 hover:text-moss-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+        <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3.5"></circle></svg>
+        Tantangan Hijau
+      </a>
+    </nav>
+
+    <p class="mt-auto border-t border-moss-200 pt-5 text-sm leading-relaxed text-ink/75">
+      Materi edukasi lingkungan untuk dibaca kapan saja, tanpa akun.
+    </p>
+  </aside>
+
+  <div class="lg:pl-64">
+
+    <main class="mx-auto max-w-5xl px-5 pb-6 pt-8 sm:px-8 sm:pt-12"><section aria-labelledby="judul-info">
+  <p class="text-sm font-semibold text-teal-700">Informasi Sampah</p>
+  <h1 id="judul-info" class="mt-3 max-w-3xl font-display text-[2rem] font-semibold leading-[1.08] tracking-tight text-teal-700 sm:text-5xl">
+    Setiap jenis sampah punya cara kelola sendiri.
+  </h1>
+  <p class="mt-5 max-w-2xl text-base leading-relaxed text-ink/80 sm:text-lg">
+    Sampah rumah tangga terbagi menjadi organik, anorganik, dan bahan berbahaya (B3). Kenali ciri tiap jenis, cara memilahnya di dapur, dan apa yang terjadi bila salah kelola.
+  </p>
+</section>
+
+<section aria-labelledby="prinsip-pemilahan" class="mt-10 rounded-2xl border border-moss-300 bg-moss-50 p-5 sm:mt-12 sm:p-6">
+  <div class="flex items-start gap-4">
+    <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-moss-300 bg-card text-moss-700">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M9.5 7V4.5h5V7"></path><path d="M6.5 7l1 13h9l1-13"></path></svg>
+    </span>
+    <div class="min-w-0">
+      <h2 id="prinsip-pemilahan" class="font-display text-xl font-semibold tracking-tight text-teal-700">Prinsip dasar pemilahan</h2>
+      <p class="mt-2 text-[15px] leading-relaxed text-ink/80">
+        Pisahkan sampah sejak dari dapur: organik untuk diolah menjadi kompos, anorganik untuk didaur ulang, dan B3 untuk diserahkan ke tempat pengumpulan khusus. Wadah terpisah membuat kebiasaan ini lebih mudah dijalankan.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Sampah organik -->
+<section aria-labelledby="grup-organik" class="mt-12 sm:mt-16">
+  <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-teal-300 pb-4">
+    <h2 id="grup-organik" class="font-display text-2xl font-semibold tracking-tight text-teal-700 sm:text-3xl">Sampah organik</h2>
+    <p class="text-sm text-ink/75">Mudah terurai, bisa diolah menjadi kompos.</p>
+  </div>
+
+  <div class="mt-6 grid gap-4 md:grid-cols-2 sm:gap-5">
+    <a href="#modal-detail-sampah" data-open-modal="modal-detail-sampah" class="flex min-w-0 cursor-pointer flex-col rounded-2xl border border-moss-500 bg-card p-6 transition-colors hover:border-moss-700 hover:bg-moss-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+      <div class="flex items-start gap-4">
+        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-teal-300 bg-teal-50 text-teal-700">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14Z"></path><path d="M5 19c3-5 7-8 12-10"></path></svg>
+        </span>
+        <div class="min-w-0">
+          <h3 class="font-display text-xl font-semibold tracking-tight">Sisa makanan</h3>
+          <p class="mt-1 text-sm text-ink/75">Organik</p>
+        </div>
+      </div>
+      <p class="mt-4 text-[15px] leading-relaxed text-ink/80">Nasi sisa, kulit buah, sayur layu, dan sisa lauk dari dapur.</p>
+      <dl class="mt-4 space-y-3 text-sm">
+        <div>
+          <dt class="font-semibold text-moss-700">Cara memilah</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Tiriskan air, lepaskan plastik pembungkus, lalu kumpulkan di wadah tertutup.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-moss-700">Dampak jika salah kelola</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Membusuk cepat dan berbau; di tempat pembuangan akhir menghasilkan gas metana.</dd>
+        </div>
+      </dl>
+      <p class="mt-auto pt-5 text-sm font-semibold text-moss-700">Lihat detail</p>
+    </a>
+
+    <a href="#modal-detail-sampah" data-open-modal="modal-detail-sampah" class="flex min-w-0 cursor-pointer flex-col rounded-2xl border border-moss-500 bg-card p-6 transition-colors hover:border-moss-700 hover:bg-moss-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+      <div class="flex items-start gap-4">
+        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-moss-300 bg-moss-50 text-moss-700">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"></path><path d="M12 14c-4 0-6-2.5-6-6 3.5 0 6 1.5 6 6Z"></path><path d="M12 14c4 0 6-2.5 6-6-3.5 0-6 1.5-6 6Z"></path></svg>
+        </span>
+        <div class="min-w-0">
+          <h3 class="font-display text-xl font-semibold tracking-tight">Sisa taman dan daun</h3>
+          <p class="mt-1 text-sm text-ink/75">Organik</p>
+        </div>
+      </div>
+      <p class="mt-4 text-[15px] leading-relaxed text-ink/80">Daun kering, potongan rumput, dan ranting kecil dari halaman.</p>
+      <dl class="mt-4 space-y-3 text-sm">
+        <div>
+          <dt class="font-semibold text-moss-700">Cara memilah</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Pisahkan dari plastik dan batu, potong ranting agar lebih cepat terurai.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-moss-700">Dampak jika salah kelola</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Menumpuk di lahan terbuka dan mudah terbakar saat musim kering.</dd>
+        </div>
+      </dl>
+      <p class="mt-auto pt-5 text-sm font-semibold text-moss-700">Lihat detail</p>
+    </a>
+  </div>
+</section>
+
+<!-- Sampah anorganik -->
+<section aria-labelledby="grup-anorganik" class="mt-12 sm:mt-16">
+  <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-ochre-300 pb-4">
+    <h2 id="grup-anorganik" class="font-display text-2xl font-semibold tracking-tight text-ochre-700 sm:text-3xl">Sampah anorganik</h2>
+    <p class="text-sm text-ink/75">Butuh waktu lama terurai, masih bisa didaur ulang.</p>
+  </div>
+
+  <div class="mt-6 grid gap-4 md:grid-cols-2 sm:gap-5">
+    <a href="#modal-detail-sampah" data-open-modal="modal-detail-sampah" class="flex min-w-0 cursor-pointer flex-col rounded-2xl border border-moss-500 bg-card p-6 transition-colors hover:border-moss-700 hover:bg-moss-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+      <div class="flex items-start gap-4">
+        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ochre-300 bg-ochre-300/30 text-ochre-700">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v3l1.5 2.5V19a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V8.5L10 6z"></path><path d="M8.5 12h7"></path></svg>
+        </span>
+        <div class="min-w-0">
+          <h3 class="font-display text-xl font-semibold tracking-tight">Plastik</h3>
+          <p class="mt-1 text-sm text-ink/75">Anorganik</p>
+        </div>
+      </div>
+      <p class="mt-4 text-[15px] leading-relaxed text-ink/80">Kantong kresek, botol minuman, sedotan, dan kemasan sekali pakai.</p>
+      <dl class="mt-4 space-y-3 text-sm">
+        <div>
+          <dt class="font-semibold text-moss-700">Cara memilah</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Kosongkan dan bilas kemasan, lepaskan tutup serta label, lalu pipihkan botol.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-moss-700">Dampak jika salah kelola</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Butuh puluhan hingga ratusan tahun untuk terurai dan pecah menjadi mikroplastik.</dd>
+        </div>
+      </dl>
+      <p class="mt-auto pt-5 text-sm font-semibold text-moss-700">Lihat detail</p>
+    </a>
+
+    <a href="#modal-detail-sampah" data-open-modal="modal-detail-sampah" class="flex min-w-0 cursor-pointer flex-col rounded-2xl border border-moss-500 bg-card p-6 transition-colors hover:border-moss-700 hover:bg-moss-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+      <div class="flex items-start gap-4">
+        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-teal-300 bg-teal-50 text-teal-700">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4"></path><path d="M9 12h6M9 16h6"></path></svg>
+        </span>
+        <div class="min-w-0">
+          <h3 class="font-display text-xl font-semibold tracking-tight">Kertas dan kardus</h3>
+          <p class="mt-1 text-sm text-ink/75">Anorganik</p>
+        </div>
+      </div>
+      <p class="mt-4 text-[15px] leading-relaxed text-ink/80">Kertas tulis, koran, kardus paket, dan kotak makanan kering.</p>
+      <dl class="mt-4 space-y-3 text-sm">
+        <div>
+          <dt class="font-semibold text-moss-700">Cara memilah</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Jaga tetap kering, lipat kardus, dan pisahkan dari kertas berlapis plastik.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-moss-700">Dampak jika salah kelola</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Basah dan hancur bila tercampur sampah organik sehingga sulit didaur ulang.</dd>
+        </div>
+      </dl>
+      <p class="mt-auto pt-5 text-sm font-semibold text-moss-700">Lihat detail</p>
+    </a>
+
+    <a href="#modal-detail-sampah" data-open-modal="modal-detail-sampah" class="flex min-w-0 cursor-pointer flex-col rounded-2xl border border-moss-500 bg-card p-6 transition-colors hover:border-moss-700 hover:bg-moss-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+      <div class="flex items-start gap-4">
+        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-clay-300 bg-clay-50 text-clay-700">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="13" rx="2"></rect><path d="M9 7V4.5h6V7"></path><path d="M7 12h10"></path></svg>
+        </span>
+        <div class="min-w-0">
+          <h3 class="font-display text-xl font-semibold tracking-tight">Kaca dan logam</h3>
+          <p class="mt-1 text-sm text-ink/75">Anorganik</p>
+        </div>
+      </div>
+      <p class="mt-4 text-[15px] leading-relaxed text-ink/80">Botol kaca, toples, kaleng minuman, dan kaleng makanan.</p>
+      <dl class="mt-4 space-y-3 text-sm">
+        <div>
+          <dt class="font-semibold text-moss-700">Cara memilah</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Bilas sisa isi, pisahkan tutup logam dari botol kaca, dan bungkus pecahan kaca dengan kertas.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-moss-700">Dampak jika salah kelola</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Pecahan kaca melukai petugas pengangkut dan mencemari bahan daur ulang lain.</dd>
+        </div>
+      </dl>
+      <p class="mt-auto pt-5 text-sm font-semibold text-moss-700">Lihat detail</p>
+    </a>
+
+    <a href="#modal-detail-sampah" data-open-modal="modal-detail-sampah" class="flex min-w-0 cursor-pointer flex-col rounded-2xl border border-moss-500 bg-card p-6 transition-colors hover:border-moss-700 hover:bg-moss-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+      <div class="flex items-start gap-4">
+        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ochre-300 bg-ochre-300/30 text-ochre-700">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 5 6l-2 4 3 1.5V20h12v-8.5L21 10l-2-4-4-2"></path><path d="M9 4c0 1.5 1.3 2.5 3 2.5S15 5.5 15 4"></path></svg>
+        </span>
+        <div class="min-w-0">
+          <h3 class="font-display text-xl font-semibold tracking-tight">Tekstil</h3>
+          <p class="mt-1 text-sm text-ink/75">Anorganik</p>
+        </div>
+      </div>
+      <p class="mt-4 text-[15px] leading-relaxed text-ink/80">Pakaian bekas, kain perca, sprei, dan sepatu yang sudah tidak dipakai.</p>
+      <dl class="mt-4 space-y-3 text-sm">
+        <div>
+          <dt class="font-semibold text-moss-700">Cara memilah</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Cuci dan keringkan, pisahkan dari bahan kulit, lalu ikat rapi sebelum dibuang atau disumbangkan.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-moss-700">Dampak jika salah kelola</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Menumpuk di tempat pembuangan akhir dan melepaskan serat sintetis ke lingkungan.</dd>
+        </div>
+      </dl>
+      <p class="mt-auto pt-5 text-sm font-semibold text-moss-700">Lihat detail</p>
+    </a>
+  </div>
+</section>
+
+<!-- Sampah B3 -->
+<section aria-labelledby="grup-b3" class="mt-12 sm:mt-16">
+  <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-clay-300 pb-4">
+    <h2 id="grup-b3" class="font-display text-2xl font-semibold tracking-tight text-clay-700 sm:text-3xl">Sampah B3</h2>
+    <p class="text-sm text-ink/75">Berbahaya dan beracun, jangan dicampur sampah biasa.</p>
+  </div>
+
+  <div class="mt-6 grid gap-4 md:grid-cols-2 sm:gap-5">
+    <a href="#modal-detail-sampah" data-open-modal="modal-detail-sampah" class="flex min-w-0 cursor-pointer flex-col rounded-2xl border border-moss-500 bg-card p-6 transition-colors hover:border-moss-700 hover:bg-moss-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+      <div class="flex items-start gap-4">
+        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-clay-300 bg-clay-50 text-clay-700">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="15" height="9" rx="2"></rect><path d="M21 11v3"></path><path d="M7 11v3M10.5 11v3"></path></svg>
+        </span>
+        <div class="min-w-0">
+          <h3 class="font-display text-xl font-semibold tracking-tight">Baterai dan lampu</h3>
+          <p class="mt-1 text-sm text-ink/75">B3</p>
+        </div>
+      </div>
+      <p class="mt-4 text-[15px] leading-relaxed text-ink/80">Baterai sekali pakai, baterai ponsel, lampu neon, dan lampu hemat energi.</p>
+      <dl class="mt-4 space-y-3 text-sm">
+        <div>
+          <dt class="font-semibold text-moss-700">Cara memilah</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Jangan dibuang ke tempat sampah biasa; kumpulkan di wadah kering lalu serahkan ke titik pengumpulan B3.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-moss-700">Dampak jika salah kelola</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Mengandung logam berat yang bisa merembes ke tanah dan air bila wadahnya rusak.</dd>
+        </div>
+      </dl>
+      <p class="mt-auto pt-5 text-sm font-semibold text-moss-700">Lihat detail</p>
+    </a>
+
+    <a href="#modal-detail-sampah" data-open-modal="modal-detail-sampah" class="flex min-w-0 cursor-pointer flex-col rounded-2xl border border-moss-500 bg-card p-6 transition-colors hover:border-moss-700 hover:bg-moss-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-paper">
+      <div class="flex items-start gap-4">
+        <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-ochre-300 bg-ochre-300/30 text-ochre-700">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5"></path><path d="M6 8h12v3a6 6 0 0 1-12 0z"></path><path d="M12 17v4"></path></svg>
+        </span>
+        <div class="min-w-0">
+          <h3 class="font-display text-xl font-semibold tracking-tight">Elektronik</h3>
+          <p class="mt-1 text-sm text-ink/75">B3</p>
+        </div>
+      </div>
+      <p class="mt-4 text-[15px] leading-relaxed text-ink/80">Kabel, charger, ponsel lama, dan peralatan listrik rumah tangga yang rusak.</p>
+      <dl class="mt-4 space-y-3 text-sm">
+        <div>
+          <dt class="font-semibold text-moss-700">Cara memilah</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Simpan di tempat kering, jauhkan dari anak-anak, lalu serahkan ke pengumpul elektronik bekas.</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-moss-700">Dampak jika salah kelola</dt>
+          <dd class="mt-0.5 leading-relaxed text-ink/80">Logam berat dan bahan kimia di dalamnya mencemari tanah bila dibuang sembarangan.</dd>
+        </div>
+      </dl>
+      <p class="mt-auto pt-5 text-sm font-semibold text-moss-700">Lihat detail</p>
+    </a>
+  </div>
+</section>
+
+<section aria-labelledby="langkah-lanjut" class="mt-14 rounded-2xl border border-moss-500 bg-card p-6 sm:mt-20 sm:p-8">
+  <h2 id="langkah-lanjut" class="font-display text-2xl font-semibold tracking-tight text-teal-700 sm:text-3xl">Sudah kenal jenisnya?</h2>
+  <p class="mt-3 max-w-xl text-[15px] leading-relaxed text-ink/80">
+    Hitung timbulan sampah rumahmu untuk melihat porsi tiap jenis, atau cari cara mengolah barang yang masih layak pakai.
+  </p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a href="kalkulator-sampah.html" class="inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-xl border border-ochre-600 bg-ochre-500 px-5 text-sm font-semibold text-ink transition-colors hover:bg-ochre-400 active:bg-ochre-600 active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+      Hitung sampah harian
+    </a>
+    <a href="tips-daur-ulang.html" class="inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-xl border border-teal-600 bg-card px-5 text-sm font-semibold text-teal-700 transition-colors hover:bg-teal-50 active:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+      Baca tips daur ulang
+    </a>
+  </div>
+</section></main>
+
+    <footer class="px-5 pb-28 pt-6 sm:px-8 lg:pb-10">
+      <div class="mx-auto flex max-w-5xl flex-col gap-2 border-t border-moss-300 pt-6 text-sm text-ink/75 sm:flex-row sm:items-center sm:justify-between">
+        <p><span class="font-display text-base font-semibold text-teal-700">HIHU</span> Green Life</p>
+        <p>Materi edukasi lingkungan, bisa dibaca tanpa akun.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Bottom bar (mobile) -->
+  <nav aria-label="Navigasi utama" class="fixed inset-x-0 bottom-0 z-20 border-t border-moss-500 bg-card lg:hidden">
+    <ul class="mx-auto grid max-w-lg grid-cols-3">
+      <li>
+        <a href="index.html" class="flex min-h-[60px] cursor-pointer flex-col items-center justify-center gap-1 px-2 py-2 text-xs font-medium text-ink/80 transition-colors hover:bg-moss-50 hover:text-moss-700 active:bg-moss-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-inset">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5.5 9.5V20h13V9.5"></path><path d="M10 20v-5.5h4V20"></path></svg>
+          Beranda
+        </a>
+      </li>
+      <li>
+        <a href="informasi-sampah.html" class="flex min-h-[60px] cursor-pointer flex-col items-center justify-center gap-1 bg-moss-50 px-2 py-2 text-xs font-semibold text-moss-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-inset" aria-current="page">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M9.5 7V4.5h5V7"></path><path d="M6.5 7l1 13h9l1-13"></path><path d="M10.5 11v5.5M13.5 11v5.5"></path></svg>
+          Info Sampah
+        </a>
+      </li>
+      <li>
+        <a href="kalkulator-sampah.html" class="flex min-h-[60px] cursor-pointer flex-col items-center justify-center gap-1 px-2 py-2 text-xs font-medium text-ink/80 transition-colors hover:bg-moss-50 hover:text-moss-700 active:bg-moss-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-inset">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="2.5"></rect><path d="M8 7.5h8"></path><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"></path></svg>
+          Kalkulator
+        </a>
+      </li>
+    </ul></nav>
+
+  <!-- Detail sampah (modal) -->
+  <div id="modal-detail-sampah" hidden class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-ink/50 px-4 pb-10 pt-24 sm:px-6" role="dialog" aria-modal="true" aria-labelledby="detail-sampah-judul">
+  <div data-modal-card class="w-full max-w-xl rounded-2xl border border-moss-500 bg-card p-5 shadow-lg sm:p-7">
+    <div class="flex items-start justify-between gap-4">
+      <div class="min-w-0">
+        <p class="text-sm font-semibold text-teal-700">Informasi Sampah</p>
+        <h2 id="detail-sampah-judul" data-detail="judul" class="mt-2 font-display text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">Sisa makanan</h2>
+        <p data-detail="subjudul" class="mt-1 text-sm text-ink/75">Organik, mudah terurai</p>
+      </div>
+      <button type="button" data-close-modal aria-label="Tutup detail sampah" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-moss-300 bg-card text-moss-700 transition-colors hover:bg-moss-50 hover:text-moss-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+
+    <div class="mt-5">
+      <label for="jenis-sampah" class="block text-sm font-semibold text-moss-700">Jenis sampah</label>
+      <select id="jenis-sampah" name="jenis-sampah" data-detail="select" class="mt-2 min-h-[44px] w-full rounded-xl border border-moss-300 bg-card px-3 py-2.5 text-[15px] text-ink transition-colors hover:border-moss-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card">
+        <option selected="">Sisa makanan</option>
+        <option>Sisa taman dan daun</option>
+        <option>Plastik</option>
+        <option>Kertas dan kardus</option>
+        <option>Kaca dan logam</option>
+      </select>
+    </div>
+
+    <dl class="mt-6 space-y-5">
+      <div class="border-b border-moss-200 pb-4">
+        <dt class="font-display text-lg font-semibold tracking-tight">Ciri di dapur</dt>
+        <dd data-detail="ciri" class="mt-1.5 text-[15px] leading-relaxed text-ink/80">Nasi sisa, kulit buah, sayur layu, dan sisa lauk dari dapur.</dd>
+      </div>
+      <div class="border-b border-moss-200 pb-4">
+        <dt class="font-display text-lg font-semibold tracking-tight">Cara memilah</dt>
+        <dd data-detail="memilah" class="mt-1.5 text-[15px] leading-relaxed text-ink/80">Tiriskan air, lepaskan plastik pembungkus, lalu kumpulkan di wadah tertutup.</dd>
+      </div>
+      <div class="border-b border-moss-200 pb-4">
+        <dt class="font-display text-lg font-semibold tracking-tight">Cara mengolah</dt>
+        <dd data-detail="mengolah" class="mt-1.5 text-[15px] leading-relaxed text-ink/80">Cacah menjadi potongan kecil, campur dengan bahan kering, lalu masukkan ke komposter atau lubang biopori.</dd>
+      </div>
+      <div>
+        <dt class="font-display text-lg font-semibold tracking-tight">Dampak jika salah kelola</dt>
+        <dd data-detail="dampak" class="mt-1.5 text-[15px] leading-relaxed text-ink/80">Membusuk cepat dan berbau; di tempat pembuangan akhir menghasilkan gas metana.</dd>
+      </div>
+    </dl>
+
+    <div class="mt-6 flex flex-col gap-3 border-t border-moss-300 pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <a href="informasi-sampah.html" class="inline-flex min-h-[44px] items-center rounded-md text-sm font-semibold text-moss-700 underline decoration-moss-300 underline-offset-4 transition-colors hover:text-moss-900 hover:decoration-moss-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card">Buka halaman lengkap</a>
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <button type="button" data-close-modal class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-moss-500 bg-card px-4 py-2.5 text-[15px] font-semibold text-moss-700 transition-colors hover:bg-moss-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ochre-500 focus-visible:ring-offset-2 focus-visible:ring-offset-card">Tutup</button>
+        <a href="kalkulator-sampah.html" class="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-ochre-600 bg-ochre-500 px-4 py-2.5 text-[15px] font-semibold text-ink transition-colors hover:bg-ochre-400 active:bg-ochre-600 active:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-card">Hitung sampah harian</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="js/app.js" defer></script>
+</body></html>
